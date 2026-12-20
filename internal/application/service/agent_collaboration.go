@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"os"
 	"strings"
 	"sync"
 	"time"
@@ -42,6 +43,12 @@ type AgentCollaboration struct {
 	ParentSteer   func(context.Context, *types.Session, *types.Message) types.SteerSink
 	ParentEvents  func(context.Context, *types.Session, *types.Message, *event.EventBus) func(context.Context) error
 	ChildEvents   func(context.Context, *types.Session, *types.Message, *event.EventBus) func(context.Context) error
+}
+
+// collaborationDisabled lets a deployment whose model serves one request at a
+// time run every agent without sub-agents.
+func collaborationDisabled() bool {
+	return os.Getenv("WEKNORA_AGENT_COLLABORATION_DISABLED") == "true"
 }
 
 // NewAgentCollaboration constructs the service and its durable execution runtime.
@@ -262,7 +269,7 @@ func (s *AgentCollaboration) attach(
 ) error {
 	b := collaboration.FromContext(ctx)
 	if b == nil {
-		if cfg.SharedAgentReadOnly || cfg.SkillInstallMode() {
+		if cfg.SharedAgentReadOnly || cfg.SkillInstallMode() || collaborationDisabled() {
 			return nil
 		}
 		if _, ok := tools.OperationIdentityFromContext(ctx); !ok {
