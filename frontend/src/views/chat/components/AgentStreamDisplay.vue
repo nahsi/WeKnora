@@ -839,7 +839,7 @@ import { useSettingsStore } from '@/stores/settings';
 import { useAuthStore } from '@/stores/auth';
 import { useI18n } from 'vue-i18n';
 import i18n from '@/i18n';
-import { hydrateProtectedFileImages, sanitizeMarkdownHTML } from '@/utils/security';
+import { hydrateProtectedFileImages, sanitizeMarkdownHTML, withImageCaption } from '@/utils/security';
 import { useProtectedImageRecovery } from '@/composables/useProtectedImageRecovery';
 import {
   artifactIndexFromEventTarget,
@@ -2927,7 +2927,7 @@ agentRenderer.image = function agentImageRenderer(token) {
     streaming: !isSegmentDone.value,
   });
   if (artifactHtml !== null) return artifactHtml;
-  return defaultImageRenderer.call(this, token);
+  return withImageCaption(defaultImageRenderer.call(this, token), token.text || '');
 };
 
 installArtifactLinkRenderer(agentRenderer, () => ({
