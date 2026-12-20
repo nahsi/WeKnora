@@ -44,7 +44,7 @@ import 'katex/dist/katex.min.css'
 import {
   sanitizeMarkdownHTML,
   safeMarkdownToHTML,
-  createSafeImage,
+  createCaptionedImage,
   isValidImageURL,
   hydrateProtectedFileImages,
 } from '@/utils/security'
@@ -79,7 +79,7 @@ ensureMermaidInitialized()
 
 const markdownRenderer = createChatMarkdownRenderer({
   codeRenderer: createMermaidCodeRenderer('mermaid-embed-botmsg'),
-  imageRenderer: ({ href, title, text }) => createSafeImage(href, text || '', title || ''),
+  imageRenderer: ({ href, title, text }) => createCaptionedImage(href, text || '', title || ''),
   isValidImageUrl: isValidImageURL,
 })
 

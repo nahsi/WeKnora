@@ -162,7 +162,7 @@ import { isCollectingSkillArtifacts } from '@/utils/skillArtifacts';
 import { useArtifactArriveMotion } from '@/composables/useArtifactArriveMotion';
 import { useChatSandboxPanel } from '@/composables/useChatSandboxPanel';
 import { persistedAssistantId } from '@/utils/steerStreamFork';
-import { sanitizeMarkdownHTML, safeMarkdownToHTML, createSafeImage, isValidImageURL, hydrateProtectedFileImages } from '@/utils/security';
+import { sanitizeMarkdownHTML, safeMarkdownToHTML, createCaptionedImage, isValidImageURL, hydrateProtectedFileImages } from '@/utils/security';
 import { useProtectedImageRecovery } from '@/composables/useProtectedImageRecovery';
 import {
     artifactIndexFromEventTarget,
@@ -403,7 +403,7 @@ const markdownRenderer = createChatMarkdownRenderer({
             streaming: !props.session?.is_completed,
         });
         if (artifactHtml !== null) return artifactHtml;
-        return createSafeImage(href, text || '', title || '');
+        return createCaptionedImage(href, text || '', title || '');
     },
     invalidImageHtml: () => `<p>${t('error.invalidImageLink')}</p>`,
     isValidImageUrl: (href) => isArtifactRefHref(href) || isValidImageURL(href),

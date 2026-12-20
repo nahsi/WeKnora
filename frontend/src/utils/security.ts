@@ -430,6 +430,16 @@ export function createSafeImage(src: string, alt: string = '', title: string = '
   return `<img src="${safeSrc}" alt="${safeAlt}" title="${safeTitle}" class="markdown-image" style="max-width: 100%; height: auto;">`;
 }
 
+/**
+ * Chat answers carry an image's caption only in its alt text, which readers
+ * never see, so the alt text is shown beneath the image.
+ */
+export function createCaptionedImage(src: string, alt: string = '', title: string = ''): string {
+  const image = createSafeImage(src, alt, title);
+  if (!image || !alt.trim()) return image;
+  return `<figure class="markdown-figure" style="margin: 1em 0;">${image}<figcaption style="font-size: 0.9em; opacity: 0.75; margin-top: 0.4em;">${escapeHTML(alt)}</figcaption></figure>`;
+}
+
 type ProtectedFileLoadResult =
   | ({ status: 'loaded' } & LoadedProtectedFile)
   | { status: 'missing' }
